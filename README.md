@@ -209,7 +209,7 @@ deploy/macos/status.sh
 ```
 
 The installer copies the build and `.env` into `~/Library/Application Support/aiden-studio` and registers a launchd
-agent that starts at login and restarts on a crash. Run those two commands again after any change to the code, to
+agent that starts at login and restarts whenever it stops. Run those two commands again after any change to the code, to
 `aiden.config.ts`, or to `.env`.
 
 **5. Reach it from your other machines.**
@@ -338,7 +338,8 @@ and leave `data/` and `logs/` alone, so brew history survives every reinstall.
 Add `--purge` to either uninstaller to remove the installed copy, its logs, and the brew history too. The checkout
 is never touched.
 
-Both supervisors restart the app after a crash or a refused configuration, and wait 30 seconds before trying again,
+Both supervisors restart the app whenever it stops, whether it crashed, refused its configuration, or exited
+cleanly, and wait 30 seconds before trying again,
 so a misconfiguration cannot spin. The app enforces its own configuration: the startup guard exits rather than
 listen anywhere but loopback, and the reason is printed where that platform keeps the service's output.
 

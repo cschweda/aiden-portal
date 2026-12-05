@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs (or refreshes) aiden-portal as a systemd user service: copies the production build and .env to
 # ~/.local/share/aiden-portal, writes the unit, starts it, and waits for it to answer. It starts at boot (with
-# lingering enabled), restarts on crash, and writes its own rotating log. Run it again after every `pnpm build`,
+# lingering enabled), restarts whenever it stops, and writes its own rotating log. Run it again after every `pnpm build`,
 # every .env change, and every change of node version.
 #
 #   deploy/linux/install.sh

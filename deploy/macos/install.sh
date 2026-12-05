@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs (or refreshes) aiden-portal as a launchd LaunchAgent for the current user: copies the production build
 # and .env to ~/Library/Application Support/aiden-studio, loads the service, and waits for it to answer. It starts
-# at login, restarts on crash, and logs to its own directory. Run it again after every `pnpm build`, every .env
+# at login, restarts whenever it stops, and logs to its own directory. Run it again after every `pnpm build`, every .env
 # change, and every change of node version.
 #
 #   deploy/macos/install.sh

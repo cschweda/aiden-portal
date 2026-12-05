@@ -7,6 +7,16 @@ bumped and an entry is added here at the end of every checkpoint and every relea
 
 ## [Unreleased]
 
+## [0.22.7] - 2026-12-05
+
+### Fixed
+
+- **The service now comes back after a clean exit.** launchd used `KeepAlive { SuccessfulExit = false }` and systemd
+  `Restart=on-failure`, so an exit with code 0 left the app down for good while Tailscale Serve answered 502. On
+  2026-11-10 it stopped that way and stayed down for weeks. launchd now uses `KeepAlive = true` and systemd
+  `Restart=always`; the 30-second throttle still keeps a misconfiguration from spinning. Uninstalling still stops it,
+  because `launchctl bootout` and `systemctl --user disable --now` unload the service.
+
 ## [0.22.6] - 2026-11-08
 
 ### Changed

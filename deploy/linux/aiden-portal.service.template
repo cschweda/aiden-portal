@@ -11,9 +11,9 @@ Type=exec
 WorkingDirectory=__APP_HOME__
 ExecStart=__NODE__ --env-file=.env .output/server/index.mjs
 Environment=NODE_ENV=production
-# Restart after a crash or a refused configuration, but never faster than every 30 seconds, so a misconfiguration
-# cannot spin. A clean stop (systemctl stop) is not a failure and is not restarted.
-Restart=on-failure
+# Restart whenever the process exits (a crash, a refused configuration, or a clean exit with code 0), but never
+# faster than every 30 seconds, so a misconfiguration cannot spin. systemctl stop still stops it for good.
+Restart=always
 RestartSec=30
 TimeoutStopSec=10
 # Everything it writes is owner-only, as the app also insists for its own log and data directories.

@@ -24,15 +24,12 @@
     <string>production</string>
   </dict>
 
-  <!-- Start at login and restart whenever the process exits with an error (a crash, or the startup guard
-       refusing a bad configuration), but never more often than every 30 seconds. -->
+  <!-- Start at login and restart whenever the process exits for any reason (a crash, the startup guard refusing a
+       bad configuration, or a clean exit with code 0), but never more often than every 30 seconds. -->
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
-  <dict>
-    <key>SuccessfulExit</key>
-    <false/>
-  </dict>
+  <true/>
   <key>ThrottleInterval</key>
   <integer>30</integer>
   <key>ProcessType</key>
