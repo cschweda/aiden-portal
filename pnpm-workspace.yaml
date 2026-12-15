@@ -13,3 +13,6 @@ ignoredBuiltDependencies:
 # advisory (GHSA-g7r4-m6w7-qqqr: dev-server file read on Windows). Forcing the patched line is harmless here.
 overrides:
   'esbuild@<0.28.1': '^0.28.1'
+# vite <8.3.7 (pulled in by Nuxt and Vitest) carries a critical dev-server RCE (GHSA-p4f5-76q4-ffq7,
+# CVE-2026-140097). Force the patched 8.3 release; 8.3 keeps rolldown ~1.2, which Nuxt 4.5 expects.
+  'vite@>=8.0.0 <8.3.7': '~8.3.7'
